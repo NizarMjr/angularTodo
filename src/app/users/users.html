@@ -1,0 +1,26 @@
+<main>
+    <h1>Users List</h1>
+    <ul *ngIf="users.length>0;else noUsers">
+        <li class="list" *ngFor="let user of users; let i = index">
+            <span *ngIf="editingIndex !== i">{{ user }}</span>
+            <input *ngIf="editingIndex === i" [(ngModel)]="editingValue" />
+
+            <div>
+                <button *ngIf="editingIndex !== i" mat-icon-button color="warn" disableRipple (click)="deleteUser(i)">
+                    <mat-icon>delete</mat-icon>
+                </button>
+
+                <button mat-icon-button color="primary" disableRipple (click)="startEdit(i)">
+                    <mat-icon>edit</mat-icon>
+                </button>
+
+            </div>
+            <button mat-icon-button color="accent" disableRipple *ngIf="editingIndex === i" (click)="saveEdit()">
+                <mat-icon>save</mat-icon>
+            </button>
+        </li>
+    </ul>
+    <ng-template #noUsers>
+        <p>No users available.</p>
+    </ng-template>
+</main>
